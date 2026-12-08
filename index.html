@@ -176,7 +176,7 @@ var inq=D.inquiries||{},comm=D.community||[];
 var cm=months.length?months[last]:"";
 var commCount=comm.filter(function(c){return (c.date||"").slice(0,7)===cm}).length;
 var commPrev=months.length>1?comm.filter(function(c){return (c.date||"").slice(0,7)===months[last-1]}).length:null;
-var inqNow=inq.mail?(inq.mail[last]||0)+((inq.dm&&inq.dm[last])||0):null,inqPrev=last>0&&inq.mail?(inq.mail[last-1]||0)+((inq.dm&&inq.dm[last-1])||0):null;
+var inqNow=(inq.mail&&inq.mail.length)?(inq.mail[last]||0)+((inq.dm&&inq.dm[last])||0):null,inqPrev=last>0&&inq.mail&&inq.mail.length?(inq.mail[last-1]||0)+((inq.dm&&inq.dm[last-1])||0):null;
 var k=[
  ["Follower gesamt",last>=0?fmt(at(S.followers,last)):"–",last>0?delta(at(S.followers,last),at(S.followers,last-1)):""],
  ["Reichweite im Monat",last>=0?fmt(at(S.reach,last)):"–",last>0?delta(at(S.reach,last),at(S.reach,last-1)):""],
