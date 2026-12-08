@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gravity Card Marketing Dashboard</title>
+<style>
+:root{--ink:#1d2621;--muted:#68746d;--line:#e3e8e4;--bg:#f6f8f6;--card:#fff;--accent:#2f6f4f;
+--ig:#b5446e;--fb:#3a5a98;--tt:#1d2621;--mail:#2f6f4f;--dm:#d09a2c;--c4:#6a8d92}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.2px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:8px;font-size:15px}
+nav a:hover{background:var(--bg);color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:28px;margin:8px 0 4px}
+h2{font-size:22px;margin:44px 0 4px}
+.sub{color:var(--muted);margin:0 0 18px}
+.banner{background:#fff6dc;border:1px solid #ecd58a;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.two{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 2px;font-size:16px}
+.card .hint{color:var(--muted);font-size:13px;margin:0 0 10px}
+.kpi .v{font-size:34px;font-weight:700;line-height:1.1}
+.kpi .l{color:var(--muted);font-size:14px}
+.kpi .d{font-size:13px;margin-top:4px}
+.up{color:#1f7a4a}.down{color:#b4452f}.flat{color:var(--muted)}
+svg{width:100%;height:auto;display:block}
+svg text{font:12px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:8px 8px}
+td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
+td a{color:var(--accent)}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;background:#eef3ef;color:var(--ink)}
+.empty{color:var(--muted);font-size:14px;padding:26px 0;text-align:center}
+footer{color:var(--muted);font-size:13px;margin-top:40px}
+@media print{header{position:static}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand">Gravity Card · Marketing Dashboard</div>
+  <nav><a href="#uebersicht">Übersicht</a><a href="#social">Social Media</a><a href="#community">Community &amp; Influencer</a><a href="#pr">PR</a><a href="#anfragen">Kundenanfragen</a></nav>
+</div></header>
+<main>
+  <h1>Marketing 2027</h1>
+  <p class="sub" id="stand"></p>
+  <div id="demo"></div>
+
+  <section id="uebersicht"><h2>Übersicht</h2><p class="sub">Die wichtigsten Zahlen des letzten vollständigen Monats.</p>
+    <div class="grid kpis" id="kpis"></div></section>
+
+  <section id="social"><h2>Social Media</h2><p class="sub">Facebook, Instagram und TikTok im Vergleich, monatlich.</p>
+    <div class="grid two">
+      <div class="card"><h3>Follower</h3><p class="hint">Stand am Monatsende</p><div id="c_followers"></div></div>
+      <div class="card"><h3>Reichweite</h3><p class="hint">Erreichte Personen pro Monat</p><div id="c_reach"></div></div>
+      <div class="card"><h3>Interaktionen</h3><p class="hint">Likes, Kommentare, Shares und Speicherungen</p><div id="c_eng"></div></div>
+      <div class="card"><h3>Veröffentlichte Beiträge</h3><p class="hint">Anzahl pro Monat</p><div id="c_posts"></div></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3>Beste Beiträge</h3><p class="hint">Nach Interaktionen, letzter vollständiger Monat</p><div id="t_top"></div></div>
+  </section>
+
+  <section id="community"><h2>Community &amp; Influencer</h2><p class="sub">Wer die Gravity Card taggt, erwähnt oder unter #gravitycard postet.</p>
+    <div class="grid two">
+      <div class="card"><h3>Beiträge pro Monat</h3><p class="hint">Nach Art: Influencer oder normale Nutzer</p><div id="c_comm"></div></div>
+      <div class="card"><h3>Aktivste Accounts</h3><p class="hint">Anzahl Beiträge insgesamt</p><div id="c_top_handles"></div></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3>Chronik</h3><p class="hint">Neueste zuerst</p><div id="t_comm"></div></div>
+  </section>
+
+  <section id="pr"><h2>PR</h2><p class="sub">Veröffentlichungen in Medien.</p>
+    <div class="grid two">
+      <div class="card"><h3>Veröffentlichungen pro Monat</h3><p class="hint">Anzahl</p><div id="c_pr"></div></div>
+      <div class="card"><h3>Reichweite der Veröffentlichungen</h3><p class="hint">Angegebene Reichweite der Medien pro Monat</p><div id="c_pr_reach"></div></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3>Alle Veröffentlichungen</h3><p class="hint">Neueste zuerst</p><div id="t_pr"></div></div>
+  </section>
+
+  <section id="anfragen"><h2>Kundenanfragen</h2><p class="sub">Anfragen an info@gravity-card.com und Nachrichten über Social Media.</p>
+    <div class="grid two">
+      <div class="card"><h3>Anfragen pro Monat</h3><p class="hint">Mail und Direktnachrichten</p><div id="c_inq"></div></div>
+      <div class="card"><h3>Häufigste Themen</h3><p class="hint">Letzte 12 Monate</p><div id="c_topics"></div></div>
+      <div class="card"><h3>Durchschnittliche Antwortzeit</h3><p class="hint">In Stunden, pro Monat</p><div id="c_resp"></div></div>
+    </div>
+  </section>
+
+  <footer>Daten werden monatlich aktualisiert. Zahlen stammen aus den Statistiken von Facebook, Instagram und TikTok sowie aus der Auswertung des Postfachs.</footer>
+</main>
+<script src="data.js"></script>
+<script>
+(function(){
+"use strict";
+var D=window.GC_DATA||{};
+var COL={instagram:"#b5446e",facebook:"#3a5a98",tiktok:"#1d2621",mail:"#2f6f4f",dm:"#d09a2c",influencer:"#2f6f4f",nutzer:"#6a8d92"};
+var NAME={instagram:"Instagram",facebook:"Facebook",tiktok:"TikTok",mail:"Mail",dm:"Direktnachrichten",influencer:"Influencer",nutzer:"Nutzer"};
+var MN=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function mlabel(m){var p=m.split("-");return MN[+p[1]-1]+" "+p[0].slice(2)}
+function fmt(n){return n==null?"–":Number(n).toLocaleString("de-DE")}
+function safeUrl(u){return /^https:\/\//.test(u||"")?u:""}
+function sum(a){return a.reduce(function(x,y){return x+(y||0)},0)}
+function empty(el,t){el.innerHTML='<div class="empty">'+(t||"Noch keine Daten. Sie erscheinen nach der ersten monatlichen Aktualisierung.")+'</div>'}
+function niceMax(v){if(v<=0)return 4;if(v<=8)return Math.ceil(v/4)*4;var p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;var n=f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10;return n*p}
+
+var W=560,H=250,L=62,R=12,T=12,B=30;
+function axes(labels,max){
+  var s="",steps=4,iw=W-L-R,ih=H-T-B;
+  for(var i=0;i<=steps;i++){var y=T+ih-ih*i/steps;s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#e3e8e4"/><text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end">'+fmt(Math.round(max*i/steps*10)/10)+'</text>'}
+  var n=labels.length,every=Math.ceil(n/8);
+  labels.forEach(function(l,i){if(i%every===0||i===n-1){var x=n===1?L+iw/2:L+iw*(i+0.5)/n;s+='<text x="'+x+'" y="'+(H-8)+'" text-anchor="middle">'+esc(mlabel(l))+'</text>'}});
+  return s}
+function legend(keys){return '<div class="legend">'+keys.map(function(k){return '<span><i style="background:'+COL[k]+'"></i>'+NAME[k]+'</span>'}).join("")+'</div>'}
+
+function lineChart(el,months,series){
+  var keys=Object.keys(series).filter(function(k){return series[k]&&series[k].some(function(v){return v!=null})});
+  if(!months.length||!keys.length)return empty(el);
+  var max=niceMax(Math.max.apply(null,keys.map(function(k){return Math.max.apply(null,series[k].map(function(v){return v||0}))})));
+  var iw=W-L-R,ih=H-T-B,n=months.length,s=axes(months,max);
+  keys.forEach(function(k){
+    var pts=[];series[k].forEach(function(v,i){if(v!=null){pts.push([L+iw*(i+0.5)/n,T+ih-ih*v/max,v,i])}});
+    s+='<polyline fill="none" stroke="'+COL[k]+'" stroke-width="2.5" stroke-linejoin="round" points="'+pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ")+'"/>';
+    pts.forEach(function(p){s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.5" fill="'+COL[k]+'"><title>'+NAME[k]+", "+mlabel(months[p[3]])+": "+fmt(p[2])+'</title></circle>'});
+  });
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img">'+s+'</svg>'+legend(keys)}
+
+function barChart(el,months,series,stacked){
+  var keys=Object.keys(series).filter(function(k){return series[k]&&series[k].some(function(v){return v})});
+  if(!months.length||!keys.length)return empty(el);
+  var n=months.length,tot=months.map(function(_,i){return stacked?sum(keys.map(function(k){return series[k][i]})):Math.max.apply(null,keys.map(function(k){return series[k][i]||0}))});
+  var max=niceMax(Math.max.apply(null,tot)),iw=W-L-R,ih=H-T-B,slot=iw/n,bw=Math.min(36,slot*0.7),s=axes(months,max);
+  months.forEach(function(m,i){
+    var cx=L+slot*(i+0.5);
+    if(stacked){var y=T+ih;keys.forEach(function(k){var v=series[k][i]||0,h=ih*v/max;y-=h;if(h>0)s+='<rect x="'+(cx-bw/2)+'" y="'+y.toFixed(1)+'" width="'+bw+'" height="'+h.toFixed(1)+'" fill="'+COL[k]+'"><title>'+NAME[k]+", "+mlabel(m)+": "+fmt(v)+'</title></rect>'})}
+    else{var g=bw/keys.length;keys.forEach(function(k,j){var v=series[k][i]||0,h=ih*v/max;s+='<rect x="'+(cx-bw/2+j*g).toFixed(1)+'" y="'+(T+ih-h).toFixed(1)+'" width="'+(g-1).toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+COL[k]+'"><title>'+NAME[k]+", "+mlabel(m)+": "+fmt(v)+'</title></rect>'})}
+  });
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img">'+s+'</svg>'+legend(keys)}
+
+function hbar(el,items,color){
+  if(!items||!items.length)return empty(el);
+  items=items.slice().sort(function(a,b){return b.count-a.count}).slice(0,8);
+  var max=Math.max.apply(null,items.map(function(i){return i.count}))||1,rh=30,w=560,lab=190,s="";
+  items.forEach(function(it,i){var y=i*rh+4,bw=(w-lab-50)*it.count/max;
+    s+='<text x="'+(lab-8)+'" y="'+(y+16)+'" text-anchor="end" style="fill:#1d2621;font-size:13px">'+esc(it.name)+'</text><rect x="'+lab+'" y="'+y+'" width="'+bw.toFixed(1)+'" height="20" rx="4" fill="'+(color||"#2f6f4f")+'"/><text x="'+(lab+bw+8)+'" y="'+(y+15)+'">'+fmt(it.count)+'</text>'});
+  el.innerHTML='<svg viewBox="0 0 '+w+' '+(items.length*rh+8)+'" role="img">'+s+'</svg>'}
+
+function table(el,cols,rows,empt){
+  if(!rows.length)return empty(el,empt);
+  el.innerHTML='<div style="overflow-x:auto"><table><thead><tr>'+cols.map(function(c){return '<th>'+c.h+'</th>'}).join("")+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+cols.map(function(c){return '<td>'+c.f(r)+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>'}
+function link(u,t){u=safeUrl(u);return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t||"Link")+'</a>':"–"}
+function dfmt(d){var p=(d||"").split("-");return p.length===3?(+p[2])+"."+(+p[1])+"."+p[0]:esc(d)}
+
+var months=D.months||[];
+$("stand").textContent=D.updated?"Stand: "+dfmt(D.updated):"";
+if(D.demo)$("demo").innerHTML='<div class="banner"><b>Vorschau mit Beispieldaten.</b> Alle Zahlen und Namen auf dieser Seite sind erfunden und dienen nur dazu, das Layout zu zeigen.</div>';
+
+var S=D.social||{},CH=["instagram","facebook","tiktok"];
+function pick(obj){var o={};CH.forEach(function(k){if(obj&&obj[k])o[k]=obj[k]});return o}
+lineChart($("c_followers"),months,pick(S.followers));
+barChart($("c_reach"),months,pick(S.reach),false);
+barChart($("c_eng"),months,pick(S.engagement),false);
+barChart($("c_posts"),months,pick(S.posts),true);
+
+var last=months.length-1;
+function at(o,i){return i<0?null:sum(CH.map(function(k){return o&&o[k]?o[k][i]:0}))}
+function delta(cur,prev){if(cur==null||prev==null||!prev)return '<span class="flat">kein Vergleich</span>';var p=(cur-prev)/prev*100;var c=p>0.5?"up":p<-0.5?"down":"flat";return '<span class="'+c+'">'+(p>0?"+":"")+p.toFixed(1).replace(".",",")+' % zum Vormonat</span>'}
+var inq=D.inquiries||{},comm=D.community||[];
+var cm=months.length?months[last]:"";
+var commCount=comm.filter(function(c){return (c.date||"").slice(0,7)===cm}).length;
+var commPrev=months.length>1?comm.filter(function(c){return (c.date||"").slice(0,7)===months[last-1]}).length:null;
+var inqNow=inq.mail?(inq.mail[last]||0)+((inq.dm&&inq.dm[last])||0):null,inqPrev=last>0&&inq.mail?(inq.mail[last-1]||0)+((inq.dm&&inq.dm[last-1])||0):null;
+var k=[
+ ["Follower gesamt",last>=0?fmt(at(S.followers,last)):"–",last>0?delta(at(S.followers,last),at(S.followers,last-1)):""],
+ ["Reichweite im Monat",last>=0?fmt(at(S.reach,last)):"–",last>0?delta(at(S.reach,last),at(S.reach,last-1)):""],
+ ["Kundenanfragen",inqNow==null?"–":fmt(inqNow),delta(inqNow,inqPrev)],
+ ["Beiträge von Community und Influencern",months.length?fmt(commCount):"–",months.length>1?delta(commCount,commPrev):""]];
+$("kpis").innerHTML=k.map(function(x){return '<div class="card kpi"><div class="v">'+x[1]+'</div><div class="l">'+x[0]+'</div><div class="d">'+x[2]+'</div></div>'}).join("");
+
+table($("t_top"),[
+ {h:"Kanal",f:function(r){return '<span class="tag">'+esc(NAME[r.platform]||r.platform)+'</span>'}},
+ {h:"Datum",f:function(r){return dfmt(r.date)}},
+ {h:"Beitrag",f:function(r){return esc(r.title)}},
+ {h:"Interaktionen",f:function(r){return fmt(r.engagement)}},
+ {h:"Reichweite",f:function(r){return fmt(r.reach)}},
+ {h:"Link",f:function(r){return link(r.url,"Öffnen")}}],
+ (S.top||[]).slice(0,10));
+
+var types=["influencer","nutzer"],cs={influencer:[],nutzer:[]};
+months.forEach(function(m){types.forEach(function(t){cs[t].push(comm.filter(function(c){return (c.date||"").slice(0,7)===m&&(c.kind||"nutzer")===t}).length)})});
+barChart($("c_comm"),months,cs,true);
+var hc={};comm.forEach(function(c){var h=c.handle||"?";hc[h]=(hc[h]||0)+1});
+hbar($("c_top_handles"),Object.keys(hc).map(function(h){return{name:h,count:hc[h]}}),"#6a8d92");
+var kindLbl={tag:"Tag",hashtag:"#gravitycard",collab:"Collab"};
+table($("t_comm"),[
+ {h:"Datum",f:function(r){return dfmt(r.date)}},
+ {h:"Account",f:function(r){return '<b>'+esc(r.handle)+'</b><br><span class="tag">'+esc(NAME[r.platform]||r.platform)+'</span> <span class="tag">'+(r.kind==="influencer"?"Influencer":"Nutzer")+'</span>'}},
+ {h:"Art",f:function(r){return esc(kindLbl[r.type]||r.type||"")}},
+ {h:"Inhalt",f:function(r){return esc(r.caption)}},
+ {h:"Likes",f:function(r){return fmt(r.likes)}},
+ {h:"Link",f:function(r){return link(r.url,"Öffnen")}}],
+ comm.slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"")}).slice(0,30),
+ "Noch keine Beiträge erfasst.");
+
+var pr=D.pr||[],pc=[],pre=[];
+months.forEach(function(m){var xs=pr.filter(function(p){return (p.date||"").slice(0,7)===m});pc.push(xs.length);pre.push(sum(xs.map(function(p){return p.reach})))});
+barChart($("c_pr"),months,{mail:pc},false);
+(function(){var el=$("c_pr");if(el.querySelector(".legend"))el.querySelector(".legend").innerHTML='<span><i style="background:'+COL.mail+'"></i>Veröffentlichungen</span>'})();
+barChart($("c_pr_reach"),months,{mail:pre},false);
+(function(){var el=$("c_pr_reach");if(el.querySelector(".legend"))el.querySelector(".legend").innerHTML='<span><i style="background:'+COL.mail+'"></i>Reichweite</span>'})();
+table($("t_pr"),[
+ {h:"Datum",f:function(r){return dfmt(r.date)}},
+ {h:"Medium",f:function(r){return esc(r.medium)}},
+ {h:"Titel",f:function(r){return esc(r.title)}},
+ {h:"Reichweite",f:function(r){return fmt(r.reach)}},
+ {h:"Link",f:function(r){return link(r.url,"Lesen")}}],
+ pr.slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"")}),
+ "Noch keine Veröffentlichungen erfasst.");
+
+barChart($("c_inq"),months,{mail:inq.mail||[],dm:inq.dm||[]},true);
+hbar($("c_topics"),inq.topics||[],"#2f6f4f");
+lineChart($("c_resp"),months,{mail:inq.responseHours||[]});
+(function(){var el=$("c_resp");if(el.querySelector(".legend"))el.querySelector(".legend").innerHTML='<span><i style="background:'+COL.mail+'"></i>Stunden bis zur ersten Antwort</span>'})();
+})();
+</script>
+</body>
+</html>
