@@ -48,7 +48,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px}
 <body>
 <header><div class="bar">
   <div class="brand">Gravity Card · Marketing Dashboard</div>
-  <nav><a href="#uebersicht">Übersicht</a><a href="#social">Social Media</a><a href="#community">Community &amp; Influencer</a><a href="#pr">PR</a><a href="#anfragen">Kundenanfragen</a></nav>
+  <nav><a href="#uebersicht">Übersicht</a><a href="#social">Social Media</a><a href="#community">Community &amp; Influencer</a><a href="#influencer">Testimonials 2026</a><a href="#pr">PR</a><a href="#anfragen">Kundenanfragen</a></nav>
 </div></header>
 <main>
   <h1>Marketing 2027</h1>
@@ -76,6 +76,17 @@ footer{color:var(--muted);font-size:13px;margin-top:40px}
     <div class="card" style="margin-top:16px"><h3>Chronik</h3><p class="hint">Neueste zuerst</p><div id="t_comm"></div></div>
   </section>
 
+  <section id="influencer"><h2>Testimonials 2026</h2><p class="sub">Beiträge der Gravity-Card-Testimonials im Jahr 2026. Zahlen aus den Statistiken von Instagram, TikTok und YouTube. Aufrufe sind die von den Plattformen gemeldeten Werte; bei einem Teil der Beiträge wurde keine Reichweite geliefert.</p>
+    <div class="grid kpis" id="i_kpis"></div>
+    <div class="grid two" style="margin-top:16px">
+      <div class="card"><h3>Aufrufe pro Testimonial</h3><p class="hint">Summe aller Beiträge 2026</p><div id="i_reach"></div></div>
+      <div class="card"><h3>Beiträge pro Testimonial</h3><p class="hint">Anzahl 2026</p><div id="i_posts"></div></div>
+      <div class="card"><h3>Beiträge pro Monat</h3><p class="hint">Nach Plattform, nur Beiträge mit Datum</p><div id="i_month"></div></div>
+      <div class="card"><h3>Aufrufe nach Plattform und Format</h3><p class="hint">Summe 2026</p><div id="i_plat"></div></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3>Alle Testimonials im Überblick</h3><p class="hint">Nach Aufrufen sortiert</p><div id="i_table"></div></div>
+  </section>
+
   <section id="pr"><h2>PR</h2><p class="sub">Veröffentlichungen in Medien.</p>
     <div class="grid two">
       <div class="card"><h3>Veröffentlichungen pro Monat</h3><p class="hint">Anzahl</p><div id="c_pr"></div></div>
@@ -95,12 +106,13 @@ footer{color:var(--muted);font-size:13px;margin-top:40px}
   <footer>Daten werden monatlich aktualisiert. Zahlen stammen aus den Statistiken von Facebook, Instagram und TikTok sowie aus der Auswertung des Postfachs.</footer>
 </main>
 <script src="data.js"></script>
+<script src="influencer2026.js"></script>
 <script>
 (function(){
 "use strict";
 var D=window.GC_DATA||{};
-var COL={instagram:"#b5446e",facebook:"#3a5a98",tiktok:"#1d2621",mail:"#2f6f4f",dm:"#d09a2c",influencer:"#2f6f4f",nutzer:"#6a8d92"};
-var NAME={instagram:"Instagram",facebook:"Facebook",tiktok:"TikTok",mail:"Mail",dm:"Direktnachrichten",influencer:"Influencer",nutzer:"Nutzer"};
+var COL={instagram:"#b5446e",facebook:"#3a5a98",tiktok:"#1d2621",youtube:"#c0392b",mail:"#2f6f4f",dm:"#d09a2c",influencer:"#2f6f4f",nutzer:"#6a8d92"};
+var NAME={instagram:"Instagram",facebook:"Facebook",tiktok:"TikTok",youtube:"YouTube",mail:"Mail",dm:"Direktnachrichten",influencer:"Influencer",nutzer:"Nutzer"};
 var MN=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -144,9 +156,9 @@ function barChart(el,months,series,stacked){
   });
   el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img">'+s+'</svg>'+legend(keys)}
 
-function hbar(el,items,color){
+function hbar(el,items,color,lim){
   if(!items||!items.length)return empty(el);
-  items=items.slice().sort(function(a,b){return b.count-a.count}).slice(0,8);
+  items=items.slice().sort(function(a,b){return b.count-a.count}).slice(0,lim||8);
   var max=Math.max.apply(null,items.map(function(i){return i.count}))||1,rh=30,w=560,lab=190,s="";
   items.forEach(function(it,i){var y=i*rh+4,bw=(w-lab-50)*it.count/max;
     s+='<text x="'+(lab-8)+'" y="'+(y+16)+'" text-anchor="end" style="fill:#1d2621;font-size:13px">'+esc(it.name)+'</text><rect x="'+lab+'" y="'+y+'" width="'+bw.toFixed(1)+'" height="20" rx="4" fill="'+(color||"#2f6f4f")+'"/><text x="'+(lab+bw+8)+'" y="'+(y+15)+'">'+fmt(it.count)+'</text>'});
@@ -228,6 +240,32 @@ barChart($("c_inq"),months,{mail:inq.mail||[],dm:inq.dm||[]},true);
 hbar($("c_topics"),inq.topics||[],"#2f6f4f");
 lineChart($("c_resp"),months,{mail:inq.responseHours||[]});
 (function(){var el=$("c_resp");if(el.querySelector(".legend"))el.querySelector(".legend").innerHTML='<span><i style="background:'+COL.mail+'"></i>Stunden bis zur ersten Antwort</span>'})();
+
+(function(){
+  var I=window.GC_INFL;if(!I||!I.rows||!I.rows.length){["i_kpis","i_reach","i_posts","i_month","i_plat","i_table"].forEach(function(id){empty($(id))});return}
+  var F=I.fields,R=I.rows.map(function(r){var o={};F.forEach(function(f,i){o[f]=r[i]});return o});
+  var per={};R.forEach(function(r){var p=per[r.name]||(per[r.name]={name:r.name,nick:r.nick,land:r.land,n:0,reach:0,likes:0,comments:0,shares:0,clicks:0});p.n++;p.reach+=r.reach||0;p.likes+=r.likes||0;p.comments+=r.comments||0;p.shares+=r.shares||0;p.clicks+=r.clicks||0});
+  var P=Object.keys(per).map(function(k){return per[k]}).sort(function(a,b){return b.reach-a.reach});
+  var tot=sum(R.map(function(r){return r.reach})),withR=R.filter(function(r){return r.reach}).length;
+  var kp=[["Testimonials",fmt(P.length)],["Beiträge",fmt(R.length)],["Aufrufe gesamt",fmt(tot)],["Ø Aufrufe pro Beitrag",fmt(withR?Math.round(tot/withR):0)]];
+  $("i_kpis").innerHTML=kp.map(function(x){return '<div class="card kpi"><div class="v">'+x[1]+'</div><div class="l">'+x[0]+'</div></div>'}).join("");
+  hbar($("i_reach"),P.map(function(p){return{name:p.name,count:p.reach}}),"#b5446e",20);
+  hbar($("i_posts"),P.slice().sort(function(a,b){return b.n-a.n}).map(function(p){return{name:p.name,count:p.n}}),"#6a8d92",20);
+  var ms=[];R.forEach(function(r){var m=(r.date||"").slice(0,7);if(m&&ms.indexOf(m)<0)ms.push(m)});ms.sort();
+  var pl={instagram:[],tiktok:[],youtube:[]},pk={Instagram:"instagram",TikTok:"tiktok",YouTube:"youtube"};
+  ms.forEach(function(m){Object.keys(pl).forEach(function(k){pl[k].push(R.filter(function(r){return (r.date||"").slice(0,7)===m&&pk[r.platform]===k}).length)})});
+  barChart($("i_month"),ms,pl,true);
+  var g={};R.forEach(function(r){if(!r.reach)return;var k=r.platform+" · "+r.type;g[k]=(g[k]||0)+r.reach});
+  hbar($("i_plat"),Object.keys(g).map(function(k){return{name:k,count:g[k]}}),"#2f6f4f",10);
+  table($("i_table"),[
+   {h:"Testimonial",f:function(r){return '<b>'+esc(r.name)+'</b><br><span class="tag">'+esc(r.nick)+'</span> <span class="tag">'+esc(r.land)+'</span>'}},
+   {h:"Beiträge",f:function(r){return fmt(r.n)}},
+   {h:"Aufrufe",f:function(r){return fmt(r.reach)}},
+   {h:"Likes",f:function(r){return fmt(r.likes)}},
+   {h:"Kommentare",f:function(r){return fmt(r.comments)}},
+   {h:"Shares",f:function(r){return fmt(r.shares)}},
+   {h:"Klicks auf @gravity_card",f:function(r){return fmt(r.clicks)}}],P);
+})();
 })();
 </script>
 </body>
