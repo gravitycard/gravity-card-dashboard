@@ -160,7 +160,7 @@ function hbar(el,items,color,lim){
   if(!items||!items.length)return empty(el);
   items=items.slice().sort(function(a,b){return b.count-a.count}).slice(0,lim||8);
   var max=Math.max.apply(null,items.map(function(i){return i.count}))||1,rh=30,w=560,lab=190,s="";
-  items.forEach(function(it,i){var y=i*rh+4,bw=(w-lab-50)*it.count/max;
+  items.forEach(function(it,i){var y=i*rh+4,bw=(w-lab-80)*it.count/max;
     s+='<text x="'+(lab-8)+'" y="'+(y+16)+'" text-anchor="end" style="fill:#1d2621;font-size:13px">'+esc(it.name)+'</text><rect x="'+lab+'" y="'+y+'" width="'+bw.toFixed(1)+'" height="20" rx="4" fill="'+(color||"#2f6f4f")+'"/><text x="'+(lab+bw+8)+'" y="'+(y+15)+'">'+fmt(it.count)+'</text>'});
   el.innerHTML='<svg viewBox="0 0 '+w+' '+(items.length*rh+8)+'" role="img">'+s+'</svg>'}
 
@@ -262,9 +262,9 @@ lineChart($("c_resp"),months,{mail:inq.responseHours||[]});
    {h:"Beiträge",f:function(r){return fmt(r.n)}},
    {h:"Aufrufe",f:function(r){return fmt(r.reach)}},
    {h:"Likes",f:function(r){return fmt(r.likes)}},
-   {h:"Kommentare",f:function(r){return fmt(r.comments)}},
-   {h:"Shares",f:function(r){return fmt(r.shares)}},
-   {h:"Klicks auf @gravity_card",f:function(r){return fmt(r.clicks)}}],P);
+   {h:"Kommentare",f:function(r){return r.comments?fmt(r.comments):"–"}},
+   {h:"Shares",f:function(r){return r.shares?fmt(r.shares):"–"}},
+   {h:"Klicks auf @gravity_card",f:function(r){return r.clicks?fmt(r.clicks):"–"}}],P);
 })();
 })();
 </script>
