@@ -48,7 +48,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px}
 <body>
 <header><div class="bar">
   <div class="brand">Gravity Card · Marketing Dashboard</div>
-  <nav><a href="#uebersicht">Übersicht</a><a href="#social">Social Media</a><a href="#community">Community &amp; Influencer</a><a href="#influencer">Testimonials 2026</a><a href="#pr">PR</a><a href="#anfragen">Kundenanfragen</a></nav>
+  <nav><a href="#uebersicht">Übersicht</a><a href="#social">Social Media</a><a href="#community">Community &amp; Influencer</a><a href="#influencer">Testimonials 2026</a><a href="#pr26">PR 2026</a><a href="#pr">PR</a><a href="#anfragen">Kundenanfragen</a></nav>
 </div></header>
 <main>
   <h1>Marketing 2027</h1>
@@ -87,6 +87,20 @@ footer{color:var(--muted);font-size:13px;margin-top:40px}
     <div class="card" style="margin-top:16px"><h3>Alle Testimonials im Überblick</h3><p class="hint">Nach Aufrufen sortiert</p><div id="i_table"></div></div>
   </section>
 
+  <section id="pr26"><h2>PR 2026</h2><p class="sub">Berichterstattung im Gravity-Card-Jahr 2026 (Dezember 2025 bis Juli 2026), aus dem Media Report. Die Reichweite wird als UVPM angegeben, das sind die monatlichen Einzelbesucher des jeweiligen Mediums.</p>
+    <div class="grid kpis" id="p_kpis"></div>
+    <div class="grid kpis" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="card"><h3>Reichweite</h3><p class="hint">UVPM gesamt, in Millionen</p><div id="p_c1"></div></div>
+      <div class="card"><h3>Beiträge</h3><p class="hint">Anzahl Veröffentlichungen</p><div id="p_c2"></div></div>
+      <div class="card"><h3>Länder</h3><p class="hint">Mit Berichterstattung</p><div id="p_c3"></div></div>
+    </div>
+    <div class="grid two" style="margin-top:16px">
+      <div class="card"><h3>Reichweite nach Land</h3><p class="hint">UVPM 2026</p><div id="p_country"></div></div>
+      <div class="card"><h3>Größte Medien</h3><p class="hint">Nach Reichweite (UVPM)</p><div id="p_top"></div></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3>Alle Veröffentlichungen 2026</h3><p class="hint">Nach Reichweite sortiert. Ein Strich bedeutet, dass der Report keine Zahl nennt.</p><div id="p_table"></div></div>
+  </section>
+
   <section id="pr"><h2>PR</h2><p class="sub">Veröffentlichungen in Medien.</p>
     <div class="grid two">
       <div class="card"><h3>Veröffentlichungen pro Monat</h3><p class="hint">Anzahl</p><div id="c_pr"></div></div>
@@ -107,6 +121,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px}
 </main>
 <script src="data.js"></script>
 <script src="influencer2026.js"></script>
+<script src="pr2026.js"></script>
 <script>
 (function(){
 "use strict";
@@ -265,6 +280,34 @@ lineChart($("c_resp"),months,{mail:inq.responseHours||[]});
    {h:"Kommentare",f:function(r){return r.comments?fmt(r.comments):"–"}},
    {h:"Shares",f:function(r){return r.shares?fmt(r.shares):"–"}},
    {h:"Klicks auf @gravity_card",f:function(r){return r.clicks?fmt(r.clicks):"–"}}],P);
+})();
+
+(function(){
+  var P=window.GC_PR26,ids=["p_kpis","p_c1","p_c2","p_c3","p_country","p_top","p_table"];
+  if(!P||!P.rows||!P.rows.length){ids.forEach(function(id){empty($(id))});return}
+  var R=P.rows.map(function(r){var o={};P.fields.forEach(function(f,i){o[f]=r[i]});return o});
+  var tot=sum(R.map(function(r){return r.uvpm})),C=P.compare,ci={};
+  R.forEach(function(r){if(r.country)ci[r.country]=(ci[r.country]||0)+(r.uvpm||0)});
+  function mio(n){return (n/1e6).toFixed(2).replace(".",",")+" Mio."}
+  var yi=C.years.length-1,chg=C.changeVs2025;
+  var kp=[["Reichweite (UVPM)",mio(tot)],["Veränderung zu 2025","+"+chg.toFixed(1).replace(".",",")+" %"],["Beiträge",fmt(R.length)],["Länder",fmt(Object.keys(ci).length)]];
+  $("p_kpis").innerHTML=kp.map(function(x){return '<div class="card kpi"><div class="v">'+x[1]+'</div><div class="l">'+x[0]+'</div></div>'}).join("");
+  function col(el,labels,vals,color,f){
+    var w=360,h=220,l=10,b=28,t=26,max=Math.max.apply(null,vals),n=vals.length,slot=(w-l*2)/n,bw=Math.min(70,slot*0.6),s="";
+    vals.forEach(function(v,i){var bh=(h-b-t)*v/max,x=l+slot*(i+0.5)-bw/2,last=i===n-1;
+      s+='<rect x="'+x.toFixed(1)+'" y="'+(h-b-bh).toFixed(1)+'" width="'+bw+'" height="'+bh.toFixed(1)+'" rx="4" fill="'+(last?color:"#c9d3cc")+'"/><text x="'+(x+bw/2).toFixed(1)+'" y="'+(h-b-bh-7).toFixed(1)+'" text-anchor="middle" style="fill:#1d2621;font-size:13px;font-weight:600">'+f(v)+'</text><text x="'+(x+bw/2).toFixed(1)+'" y="'+(h-8)+'" text-anchor="middle">'+esc(labels[i])+'</text>'});
+    el.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img">'+s+'</svg>'}
+  col($("p_c1"),C.years,C.uvpm,"#2f6f4f",function(v){return (v/1e6).toFixed(2).replace(".",",")});
+  col($("p_c2"),C.years,C.posts,"#2f6f4f",function(v){return v});
+  col($("p_c3"),C.years,C.countries,"#2f6f4f",function(v){return v});
+  hbar($("p_country"),Object.keys(ci).map(function(k){return{name:k,count:ci[k]}}),"#3a5a98",10);
+  hbar($("p_top"),R.filter(function(r){return r.uvpm}).map(function(r){return{name:r.medium,count:r.uvpm}}),"#2f6f4f",10);
+  table($("p_table"),[
+   {h:"Medium",f:function(r){return '<b>'+esc(r.medium)+'</b>'+(r.kind==="social"?' <span class="tag">Social Media</span>':'')}},
+   {h:"Land",f:function(r){return esc(r.country||"–")}},
+   {h:"Reichweite (UVPM)",f:function(r){return r.uvpm?fmt(r.uvpm):"–"}},
+   {h:"Link",f:function(r){return link(r.url,"Öffnen")}}],
+   R.slice().sort(function(a,b){return (b.uvpm||0)-(a.uvpm||0)}));
 })();
 })();
 </script>
