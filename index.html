@@ -243,7 +243,7 @@ lineChart($("c_resp"),months,{mail:inq.responseHours||[]});
 
 (function(){
   var I=window.GC_INFL;if(!I||!I.rows||!I.rows.length){["i_kpis","i_reach","i_posts","i_month","i_plat","i_table"].forEach(function(id){empty($(id))});return}
-  var F=I.fields,R=I.rows.map(function(r){var o={};F.forEach(function(f,i){o[f]=r[i]});return o});
+  var TT=I.tiktok||{},F=I.fields,R=I.rows.map(function(r){var o={};F.forEach(function(f,i){o[f]=r[i]});return o});
   var per={};R.forEach(function(r){var p=per[r.name]||(per[r.name]={name:r.name,nick:r.nick,land:r.land,n:0,reach:0,likes:0,comments:0,shares:0,clicks:0});p.n++;p.reach+=r.reach||0;p.likes+=r.likes||0;p.comments+=r.comments||0;p.shares+=r.shares||0;p.clicks+=r.clicks||0});
   var P=Object.keys(per).map(function(k){return per[k]}).sort(function(a,b){return b.reach-a.reach});
   var tot=sum(R.map(function(r){return r.reach})),withR=R.filter(function(r){return r.reach}).length;
@@ -258,7 +258,7 @@ lineChart($("c_resp"),months,{mail:inq.responseHours||[]});
   var g={};R.forEach(function(r){if(!r.reach)return;var k=r.platform+" · "+r.type;g[k]=(g[k]||0)+r.reach});
   hbar($("i_plat"),Object.keys(g).map(function(k){return{name:k,count:g[k]}}),"#2f6f4f",10);
   table($("i_table"),[
-   {h:"Testimonial",f:function(r){return '<b>'+esc(r.name)+'</b><br><span class="tag">'+esc(r.nick)+'</span> <span class="tag">'+esc(r.land)+'</span>'}},
+   {h:"Testimonial",f:function(r){return '<b>'+esc(r.name)+'</b> <span class="tag">'+esc(r.land)+'</span><br><span class="tag">Instagram '+esc(r.nick)+'</span>'+(TT[r.name]?' <span class="tag">TikTok '+esc(TT[r.name])+'</span>':'')}},
    {h:"Beiträge",f:function(r){return fmt(r.n)}},
    {h:"Aufrufe",f:function(r){return fmt(r.reach)}},
    {h:"Likes",f:function(r){return fmt(r.likes)}},
