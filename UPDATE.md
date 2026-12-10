@@ -15,3 +15,11 @@ Windsor liefert in der Testphase nur die letzten 30 Tage. Deshalb wöchentlich a
 - Den laufenden (unvollständigen) Monat bei jedem Lauf neu berechnen. Abgeschlossene Monate nicht mehr ändern.
 - `updated` auf das heutige Datum setzen. `partial` und `note` entfernen, sobald nur noch vollständige Monate vorliegen.
 - Nur aggregierte Zahlen und öffentliche Beitragslinks speichern. Keine Nachrichten, keine privaten Daten.
+
+## Community (Collabs, später Markierungen)
+- Instagram läuft über Facebook-Login. Mit `options: {"media_relationship": "owned,collaborative"}` kommen auch Beiträge, bei denen gravity_card Mit-Autor ist.
+- Pro Collab-Beitrag (`media_relationship = collaborative`) einen Eintrag in `community` anlegen: `date`, `platform: "instagram"`, `handle` = "@" + `media_owner_username`, `type: "collab"`, `caption` = erste Zeile der Beschreibung (gekürzt), `likes` = `media_like_count`, `url` = `media_permalink`. Reichweite liefert Instagram für Collabs nicht.
+- `kind`: "influencer", wenn der Name in `influencer2026.js` (Feld nick) steht, "partner" bei Bikeparks und Medien, sonst "nutzer". Bei Unsicherheit "partner" und im Bericht erwähnen.
+- Bereits vorhandene Einträge (gleiche `url`) nicht doppelt anlegen, aber Likes aktualisieren.
+- Felder `media_collaborator_username` und `media_collaborator_invite_status` gehen nur für eigene Beiträge (`owned`), nicht zusammen mit `collaborative` abfragen.
+- Markierungen (@gravity_card) und Hashtags liefert Windsor nicht.

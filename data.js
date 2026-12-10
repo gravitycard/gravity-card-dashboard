@@ -163,5 +163,56 @@ window.GC_DATA = {
     "topics": [],
     "responseHours": []
   },
-  "community": []
+  "community": [
+    {
+      "date": "2026-12-07",
+      "platform": "instagram",
+      "handle": "@mtbnews",
+      "kind": "partner",
+      "type": "collab",
+      "caption": "36 Bikeparks, eine Karte: Die Gravity Card 2027 wächst um vier Parks in Deutschland, Österreich und Italien",
+      "likes": 719,
+      "url": "https://www.instagram.com/p/DgpDFJfDYAo/"
+    },
+    {
+      "date": "2026-11-30",
+      "platform": "instagram",
+      "handle": "@mtbzone_bikeparkwillingen",
+      "kind": "partner",
+      "type": "collab",
+      "caption": "Das war die Bike-Saison 2026 im MTB ZONE Bikepark Willingen",
+      "likes": 338,
+      "url": "https://www.instagram.com/p/DgX4CcpCFvT/"
+    },
+    {
+      "date": "2026-11-26",
+      "platform": "instagram",
+      "handle": "@mtbzone_bikeparkgeisskopf",
+      "kind": "partner",
+      "type": "collab",
+      "caption": "Die Saison ist zu Ende – aber die Erinnerungen an die Bike-Action bleiben (Geisskopf)",
+      "likes": 364,
+      "url": "https://www.instagram.com/p/DgNe_ogBZ5s/"
+    },
+    {
+      "date": "2026-11-26",
+      "platform": "instagram",
+      "handle": "@mtbzone_bikeparkpetzen",
+      "kind": "partner",
+      "type": "collab",
+      "caption": "Das war die Bike-Saison 2026 auf der Petzen",
+      "likes": 105,
+      "url": "https://www.instagram.com/p/DgNYKLHB3NF/"
+    },
+    {
+      "date": "2026-11-24",
+      "platform": "instagram",
+      "handle": "@helenefruhwirth",
+      "kind": "influencer",
+      "type": "collab",
+      "caption": "Those who know this jumpline will get it. Repetition builds confidence (Reel, #gravitycard)",
+      "likes": 365,
+      "url": "https://www.instagram.com/reel/DgI4oIRtyMZ/"
+    }
+  ]
 };

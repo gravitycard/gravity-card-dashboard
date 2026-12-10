@@ -70,7 +70,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px}
 
   <section id="community"><h2>Community &amp; Influencer</h2><p class="sub">Wer die Gravity Card taggt, erwähnt oder unter #gravitycard postet.</p>
     <div class="grid two">
-      <div class="card"><h3>Beiträge pro Monat</h3><p class="hint">Nach Art: Influencer oder normale Nutzer</p><div id="c_comm"></div></div>
+      <div class="card"><h3>Beiträge pro Monat</h3><p class="hint">Nach Art: Influencer, Partner und Medien oder normale Nutzer</p><div id="c_comm"></div></div>
       <div class="card"><h3>Aktivste Accounts</h3><p class="hint">Anzahl Beiträge insgesamt</p><div id="c_top_handles"></div></div>
     </div>
     <div class="card" style="margin-top:16px"><h3>Chronik</h3><p class="hint">Neueste zuerst</p><div id="t_comm"></div></div>
@@ -126,8 +126,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px}
 (function(){
 "use strict";
 var D=window.GC_DATA||{};
-var COL={instagram:"#b5446e",facebook:"#3a5a98",tiktok:"#1d2621",youtube:"#c0392b",mail:"#2f6f4f",dm:"#d09a2c",influencer:"#2f6f4f",nutzer:"#6a8d92"};
-var NAME={instagram:"Instagram",facebook:"Facebook",tiktok:"TikTok",youtube:"YouTube",mail:"Mail",dm:"Direktnachrichten",influencer:"Influencer",nutzer:"Nutzer"};
+var COL={instagram:"#b5446e",facebook:"#3a5a98",tiktok:"#1d2621",youtube:"#c0392b",mail:"#2f6f4f",dm:"#d09a2c",influencer:"#2f6f4f",partner:"#d09a2c",nutzer:"#6a8d92"};
+var NAME={instagram:"Instagram",facebook:"Facebook",tiktok:"TikTok",youtube:"YouTube",mail:"Mail",dm:"Direktnachrichten",influencer:"Influencer",partner:"Partner und Medien",nutzer:"Nutzer"};
 var MN=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -220,7 +220,7 @@ table($("t_top"),[
  {h:"Link",f:function(r){return link(r.url,"Öffnen")}}],
  (S.top||[]).slice(0,10));
 
-var types=["influencer","nutzer"],cs={influencer:[],nutzer:[]};
+var types=["influencer","partner","nutzer"],cs={influencer:[],partner:[],nutzer:[]};
 months.forEach(function(m){types.forEach(function(t){cs[t].push(comm.filter(function(c){return (c.date||"").slice(0,7)===m&&(c.kind||"nutzer")===t}).length)})});
 barChart($("c_comm"),months,cs,true);
 var hc={};comm.forEach(function(c){var h=c.handle||"?";hc[h]=(hc[h]||0)+1});
@@ -228,7 +228,7 @@ hbar($("c_top_handles"),Object.keys(hc).map(function(h){return{name:h,count:hc[h
 var kindLbl={tag:"Tag",hashtag:"#gravitycard",collab:"Collab"};
 table($("t_comm"),[
  {h:"Datum",f:function(r){return dfmt(r.date)}},
- {h:"Account",f:function(r){return '<b>'+esc(r.handle)+'</b><br><span class="tag">'+esc(NAME[r.platform]||r.platform)+'</span> <span class="tag">'+(r.kind==="influencer"?"Influencer":"Nutzer")+'</span>'}},
+ {h:"Account",f:function(r){return '<b>'+esc(r.handle)+'</b><br><span class="tag">'+esc(NAME[r.platform]||r.platform)+'</span> <span class="tag">'+(NAME[r.kind]||"Nutzer")+'</span>'}},
  {h:"Art",f:function(r){return esc(kindLbl[r.type]||r.type||"")}},
  {h:"Inhalt",f:function(r){return esc(r.caption)}},
  {h:"Likes",f:function(r){return fmt(r.likes)}},
