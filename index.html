@@ -55,17 +55,17 @@ footer{color:var(--muted);font-size:13px;margin-top:40px}
   <p class="sub" id="stand"></p>
   <div id="demo"></div>
 
-  <section id="uebersicht"><h2>Übersicht</h2><p class="sub">Die wichtigsten Zahlen des letzten vollständigen Monats.</p>
+  <section id="uebersicht"><h2>Übersicht</h2><p class="sub">Die wichtigsten Zahlen des letzten Monats in der Aufzeichnung.</p>
     <div class="grid kpis" id="kpis"></div></section>
 
   <section id="social"><h2>Social Media</h2><p class="sub">Facebook, Instagram und TikTok im Vergleich, monatlich.</p>
     <div class="grid two">
       <div class="card"><h3>Follower</h3><p class="hint">Stand am Monatsende</p><div id="c_followers"></div></div>
-      <div class="card"><h3>Reichweite</h3><p class="hint">Erreichte Personen pro Monat</p><div id="c_reach"></div></div>
+      <div class="card"><h3>Aufrufe</h3><p class="hint">Wie oft Inhalte angezeigt wurden, pro Monat</p><div id="c_reach"></div></div>
       <div class="card"><h3>Interaktionen</h3><p class="hint">Likes, Kommentare, Shares und Speicherungen</p><div id="c_eng"></div></div>
       <div class="card"><h3>Veröffentlichte Beiträge</h3><p class="hint">Anzahl pro Monat</p><div id="c_posts"></div></div>
     </div>
-    <div class="card" style="margin-top:16px"><h3>Beste Beiträge</h3><p class="hint">Nach Interaktionen, letzter vollständiger Monat</p><div id="t_top"></div></div>
+    <div class="card" style="margin-top:16px"><h3>Beste Beiträge</h3><p class="hint">Nach Interaktionen, seit Beginn der Aufzeichnung</p><div id="t_top"></div></div>
   </section>
 
   <section id="community"><h2>Community &amp; Influencer</h2><p class="sub">Wer die Gravity Card taggt, erwähnt oder unter #gravitycard postet.</p>
@@ -186,7 +186,7 @@ function link(u,t){u=safeUrl(u);return u?'<a href="'+esc(u)+'" target="_blank" r
 function dfmt(d){var p=(d||"").split("-");return p.length===3?(+p[2])+"."+(+p[1])+"."+p[0]:esc(d)}
 
 var months=D.months||[];
-$("stand").textContent=D.updated?"Stand: "+dfmt(D.updated):"";
+$("stand").textContent=(D.updated?"Stand: "+dfmt(D.updated):"")+(D.note?". "+D.note:"");
 if(D.demo)$("demo").innerHTML='<div class="banner"><b>Vorschau mit Beispieldaten.</b> Alle Zahlen und Namen auf dieser Seite sind erfunden und dienen nur dazu, das Layout zu zeigen.</div>';
 
 var S=D.social||{},CH=["instagram","facebook","tiktok"];
@@ -198,7 +198,7 @@ barChart($("c_posts"),months,pick(S.posts),true);
 
 var last=months.length-1;
 function at(o,i){return i<0?null:sum(CH.map(function(k){return o&&o[k]?o[k][i]:0}))}
-function delta(cur,prev){if(cur==null||prev==null||!prev)return '<span class="flat">kein Vergleich</span>';var p=(cur-prev)/prev*100;var c=p>0.5?"up":p<-0.5?"down":"flat";return '<span class="'+c+'">'+(p>0?"+":"")+p.toFixed(1).replace(".",",")+' % zum Vormonat</span>'}
+function delta(cur,prev){if(D.partial)return '<span class="flat">kein Vergleich, Teilmonate</span>';if(cur==null||prev==null||!prev)return '<span class="flat">kein Vergleich</span>';var p=(cur-prev)/prev*100;var c=p>0.5?"up":p<-0.5?"down":"flat";return '<span class="'+c+'">'+(p>0?"+":"")+p.toFixed(1).replace(".",",")+' % zum Vormonat</span>'}
 var inq=D.inquiries||{},comm=D.community||[];
 var cm=months.length?months[last]:"";
 var commCount=comm.filter(function(c){return (c.date||"").slice(0,7)===cm}).length;
@@ -206,9 +206,9 @@ var commPrev=months.length>1?comm.filter(function(c){return (c.date||"").slice(0
 var inqNow=(inq.mail&&inq.mail.length)?(inq.mail[last]||0)+((inq.dm&&inq.dm[last])||0):null,inqPrev=last>0&&inq.mail&&inq.mail.length?(inq.mail[last-1]||0)+((inq.dm&&inq.dm[last-1])||0):null;
 var k=[
  ["Follower gesamt",last>=0?fmt(at(S.followers,last)):"–",last>0?delta(at(S.followers,last),at(S.followers,last-1)):""],
- ["Reichweite im Monat",last>=0?fmt(at(S.reach,last)):"–",last>0?delta(at(S.reach,last),at(S.reach,last-1)):""],
+ ["Aufrufe im Monat",last>=0?fmt(at(S.reach,last)):"–",last>0?delta(at(S.reach,last),at(S.reach,last-1)):""],
  ["Kundenanfragen",inqNow==null?"–":fmt(inqNow),delta(inqNow,inqPrev)],
- ["Beiträge von Community und Influencern",months.length?fmt(commCount):"–",months.length>1?delta(commCount,commPrev):""]];
+ ["Beiträge von Community und Influencern",comm.length?fmt(commCount):"–",months.length>1?delta(commCount,commPrev):""]];
 $("kpis").innerHTML=k.map(function(x){return '<div class="card kpi"><div class="v">'+x[1]+'</div><div class="l">'+x[0]+'</div><div class="d">'+x[2]+'</div></div>'}).join("");
 
 table($("t_top"),[

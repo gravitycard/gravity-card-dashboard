@@ -1,10 +1,127 @@
 // Gravity Card Marketing Dashboard – Daten.
-// Diese Datei wird monatlich aktualisiert. Die Seite (index.html) bleibt unverändert.
+// Wird per Windsor.ai aus Instagram und TikTok aktualisiert (siehe UPDATE.md). Die Seite (index.html) bleibt unverändert.
 window.GC_DATA = {
-  updated: "",
-  months: [],
-  social: { followers: {}, reach: {}, engagement: {}, posts: {}, top: [] },
-  pr: [],
-  inquiries: { mail: [], dm: [], topics: [], responseHours: [] },
-  community: []
+  "updated": "2026-12-10",
+  "partial": true,
+  "months": [
+    "2026-11",
+    "2026-12"
+  ],
+  "note": "Die Aufzeichnung begann am 10.11.2026. Der November enthält deshalb nur die Tage ab dem 10.11., der Dezember die Tage bis zum 8.12.",
+  "social": {
+    "followers": {
+      "instagram": [
+        null,
+        39329
+      ],
+      "tiktok": [
+        2367,
+        2499
+      ]
+    },
+    "reach": {
+      "instagram": [
+        64174,
+        211390
+      ],
+      "tiktok": [
+        1152,
+        122340
+      ]
+    },
+    "engagement": {
+      "instagram": [
+        2036,
+        4991
+      ],
+      "tiktok": [
+        60,
+        1237
+      ]
+    },
+    "posts": {
+      "instagram": [
+        1,
+        3
+      ],
+      "tiktok": [
+        1,
+        3
+      ]
+    },
+    "top": [
+      {
+        "platform": "instagram",
+        "date": "2026-12-03",
+        "title": "36 Bikeparks. Ein Ticket. Die 4 neuen Bikeparks 2027 (Karussell)",
+        "engagement": 2079,
+        "reach": 21367,
+        "url": "https://www.instagram.com/p/DgepnzxD7PN/"
+      },
+      {
+        "platform": "instagram",
+        "date": "2026-11-27",
+        "title": "Die Gravity Card Bike-Saison 2027 ist eröffnet",
+        "engagement": 1320,
+        "reach": 21603,
+        "url": "https://www.instagram.com/p/DgQKpLZFtNs/"
+      },
+      {
+        "platform": "tiktok",
+        "date": "2026-12-04",
+        "title": "1 Season Pass – 36 Bikeparks. Gravity Card 2027",
+        "engagement": 1155,
+        "reach": 53172,
+        "url": "https://www.tiktok.com/@gravity.card/video/7715541270512291075"
+      },
+      {
+        "platform": "instagram",
+        "date": "2026-12-04",
+        "title": "1 Ticket. 36 Bikeparks. April – November (Reel)",
+        "engagement": 350,
+        "reach": 8467,
+        "url": "https://www.instagram.com/reel/DgiTHFmw0Aw/"
+      },
+      {
+        "platform": "instagram",
+        "date": "2026-12-04",
+        "title": "Gravity Card 2027. 36 Bikeparks. 1 Saisonkarte. 7 Länder",
+        "engagement": 298,
+        "reach": 6503,
+        "url": "https://www.instagram.com/p/DghOcaDpSNM/"
+      },
+      {
+        "platform": "tiktok",
+        "date": "2026-12-03",
+        "title": "Die Gravity Card 2027 ist ab sofort erhältlich",
+        "engagement": 70,
+        "reach": 1088,
+        "url": "https://www.tiktok.com/@gravity.card/video/7714281584492465430"
+      },
+      {
+        "platform": "tiktok",
+        "date": "2026-11-27",
+        "title": "Die Bike-Saison 2027 ist eröffnet",
+        "engagement": 60,
+        "reach": 778,
+        "url": "https://www.tiktok.com/@gravity.card/video/7712456822694645014"
+      },
+      {
+        "platform": "tiktok",
+        "date": "2026-12-04",
+        "title": "36 Bikeparks. Ein Saison Pass. 7 Länder. 4 neue Bikeparks",
+        "engagement": 29,
+        "reach": 682,
+        "url": "https://www.tiktok.com/@gravity.card/video/7714283174473256214"
+      }
+    ]
+  },
+  "pr": [],
+  "inquiries": {
+    "mail": [],
+    "dm": [],
+    "topics": [],
+    "responseHours": []
+  },
+  "community": []
 };
