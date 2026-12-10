@@ -23,3 +23,10 @@ Windsor liefert in der Testphase nur die letzten 30 Tage. Deshalb wöchentlich a
 - Bereits vorhandene Einträge (gleiche `url`) nicht doppelt anlegen, aber Likes aktualisieren.
 - Felder `media_collaborator_username` und `media_collaborator_invite_status` gehen nur für eigene Beiträge (`owned`), nicht zusammen mit `collaborative` abfragen.
 - Markierungen (@gravity_card) und Hashtags liefert Windsor nicht.
+
+## Community: Beiträge der Testimonials mit Bezug zur Gravity Card (Instagram Public)
+- Konnektor `instagram_public`. In Windsor sind die zu beobachtenden Konten unter "Konto zum Folgen" eingetragen (Testimonials aus `influencer2026.js`, Feld nick).
+- Felder: `profile_username`, `date`, `media_type`, `media_like_count`, `media_comments_count`, `media_permalink`, `media_caption`. Zeitraum: letzte 30 Tage.
+- Einen Eintrag in `community` anlegen, wenn die Beschreibung (`media_caption`) `gravity_card`, `gravity card` oder `gravitycard` enthält (Groß-/Kleinschreibung egal). `type`: "tag", wenn `@gravity_card` vorkommt, sonst "hashtag". `kind`: "influencer". `handle`: "@" + `profile_username`. `likes`: `media_like_count` (kann leer sein, wenn der Account Likes ausblendet). `url`: `media_permalink`.
+- Nicht erkennbar: Markierungen im Bild selbst, Story-Erwähnungen, Beiträge von Konten, die nicht in der Liste stehen, private Konten und Nicht-Business-Konten.
+- Beiträge, die schon als Collab (siehe oben) eingetragen sind, nicht doppelt anlegen (gleiche `url`).
