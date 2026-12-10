@@ -213,6 +213,16 @@ window.GC_DATA = {
       "caption": "Those who know this jumpline will get it. Repetition builds confidence (Reel, #gravitycard)",
       "likes": 365,
       "url": "https://www.instagram.com/reel/DgI4oIRtyMZ/"
+    },
+    {
+      "date": "2026-11-10",
+      "platform": "instagram",
+      "handle": "@regina.hfr",
+      "kind": "influencer",
+      "type": "hashtag",
+      "caption": "some slides from Sunday, making the most of the last gravity_card day (#gravitycard)",
+      "likes": 506,
+      "url": "https://www.instagram.com/p/Dfkrn5ejEWY/"
     }
   ]
 };
