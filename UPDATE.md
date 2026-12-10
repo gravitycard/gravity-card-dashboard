@@ -1,7 +1,7 @@
 # Aktualisierung der Daten (data.js)
 
 Quelle: Windsor.ai (Konnektoren `instagram`, Konto gravity_card, und `tiktok_organic`, Konto Gravity Card).
-Facebook (`facebook_organic`) kommt dazu, sobald es bei Windsor verbunden ist.
+Facebook: Konnektor `facebook_organic`, Seite Gravity Card (ID 1713459262305637). Followers `page_follows`, Aufrufe `page_impressions`, Interaktionen `page_post_engagements`, Beiträge aus `post_id`, `post_created_time`, `post_message_oneline`, `post_engagements`, `post_impressions`. Beitragslink: https://www.facebook.com/1713459262305637/posts/<Teil nach dem Unterstrich der post_id>.
 
 Windsor liefert in der Testphase nur die letzten 30 Tage. Deshalb wöchentlich aktualisieren und nichts überschreiben, was schon in data.js steht.
 

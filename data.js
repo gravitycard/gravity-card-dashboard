@@ -17,6 +17,10 @@ window.GC_DATA = {
       "tiktok": [
         2367,
         2499
+      ],
+      "facebook": [
+        4830,
+        4834
       ]
     },
     "reach": {
@@ -27,6 +31,10 @@ window.GC_DATA = {
       "tiktok": [
         1152,
         122340
+      ],
+      "facebook": [
+        1280,
+        57523
       ]
     },
     "engagement": {
@@ -37,6 +45,10 @@ window.GC_DATA = {
       "tiktok": [
         60,
         1237
+      ],
+      "facebook": [
+        48,
+        436
       ]
     },
     "posts": {
@@ -47,6 +59,10 @@ window.GC_DATA = {
       "tiktok": [
         1,
         3
+      ],
+      "facebook": [
+        1,
+        4
       ]
     },
     "top": [
@@ -113,6 +129,30 @@ window.GC_DATA = {
         "engagement": 29,
         "reach": 682,
         "url": "https://www.tiktok.com/@gravity.card/video/7714283174473256214"
+      },
+      {
+        "platform": "facebook",
+        "date": "2026-12-03",
+        "title": "36 Bikeparks. Ein Ticket. Die 4 neuen Bikeparks 2027",
+        "engagement": 24,
+        "reach": 2711,
+        "url": "https://www.facebook.com/1713459262305637/posts/1498536712372235"
+      },
+      {
+        "platform": "facebook",
+        "date": "2026-11-27",
+        "title": "Die Gravity Card Bike-Saison 2027 ist eröffnet",
+        "engagement": 12,
+        "reach": 1005,
+        "url": "https://www.facebook.com/1713459262305637/posts/1492419969650576"
+      },
+      {
+        "platform": "facebook",
+        "date": "2026-12-04",
+        "title": "Gravity Card 2027. 36 Bikeparks. 1 Saisonkarte. 7 Länder",
+        "engagement": 3,
+        "reach": 314,
+        "url": "https://www.facebook.com/1713459262305637/posts/1499551148937458"
       }
     ]
   },
